@@ -61,7 +61,7 @@ MVP "done" = strangers in the US can queue for a lineup film or a shared favorit
 
 ## Status
 - Planning done (grill-aaa, 23 questions).
-- Part 1 (Foundation): starting.
+- Part 1 (Foundation): code scaffolded (schema, server, web login/onboarding/favorites). Waiting on keys to test end to end.
 
 ## Next Steps
 - Start Part 1: scaffold `web/`, `server/`, `extension/`; design the Supabase tables; Google login; profiles + favorites.
