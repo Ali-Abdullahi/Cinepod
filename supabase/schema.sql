@@ -81,3 +81,6 @@ end $$;
 
 create trigger profiles_protect before insert or update on public.profiles
   for each row execute function public.protect_profile_fields();
+
+-- Tell the Data API to pick up the new tables immediately.
+notify pgrst, 'reload schema';
