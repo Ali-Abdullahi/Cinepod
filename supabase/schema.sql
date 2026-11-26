@@ -37,6 +37,14 @@ create table public.favorites (
 );
 create index favorites_title_idx on public.favorites(title_id);
 
+-- Explicit API access (auto-grant is off). RLS policies below still limit which rows.
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update on public.profiles  to authenticated;
+grant select                 on public.titles    to authenticated;
+grant select, insert, delete on public.favorites to authenticated;
+grant all on all tables    in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+
 alter table public.profiles  enable row level security;
 alter table public.titles    enable row level security;
 alter table public.favorites enable row level security;
