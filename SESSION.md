@@ -13,7 +13,7 @@ Part 1 (Foundation). Code is scaffolded but untested against real Supabase/TMDB,
 - Pushed to GitHub (origin/main). Commit + push after every change from now on.
 
 ## Open questions / blockers
-- GitHub repo connected (Ali-Abdullahi/Cinepod, main). Supabase project created, keys in .env files, schema run (tables verified). Still need: TMDB read token, Google OAuth in Supabase.
+- GitHub repo connected (Ali-Abdullahi/Cinepod, main). Supabase project created, keys in .env files, schema run (tables verified). TMDB token works (search + Netflix US check verified). Still need: Google OAuth in Supabase.
 - `extension/` folder is still empty (Part 2).
 
 ## Next step
