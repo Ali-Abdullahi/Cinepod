@@ -10,10 +10,10 @@ Part 1 (Foundation). Code is scaffolded but untested against real Supabase/TMDB,
   - `supabase/schema.sql`: profiles, titles (movie/episode), favorites, RLS, and a trigger that blocks self-admin.
   - `server/`: Express with /health, /titles/search (TMDB), POST /favorites (checks US Netflix via TMDB provider 8).
   - `web/`: Vite + React. Login (Google + email link) → Onboarding (username, bio, 18+) → Profile (favorites search/add/remove).
-- Local git repo created and committed. Not pushed (no GitHub repo yet).
+- Pushed to GitHub (origin/main). Commit + push after every change from now on.
 
 ## Open questions / blockers
-- Need from the user: GitHub repo URL, Supabase project (URL, anon key, service role key), Google OAuth enabled in Supabase, TMDB API read token.
+- GitHub repo connected (Ali-Abdullahi/Cinepod, main). Need from the user: Supabase project (URL, anon key, service role key), Google OAuth enabled in Supabase, TMDB API read token.
 - `extension/` folder is still empty (Part 2).
 
 ## Next step
