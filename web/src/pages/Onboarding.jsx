@@ -36,10 +36,12 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="center-screen">
+    <div className="center-screen stage">
+      <div className="grid-floor" aria-hidden="true" />
       <div className="onboard">
         <Logo />
         <section className="panel">
+          <div className="bulbs" aria-hidden="true" />
           <div className="panel-head">
             <span className="step">Almost there</span>
             <h2>Set up your profile</h2>

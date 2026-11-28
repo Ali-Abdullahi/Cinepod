@@ -76,6 +76,7 @@ export default function Profile() {
   return (
     <main className="container page">
       <section className="profile-hero">
+        <div className="bulbs" aria-hidden="true" />
         <Avatar src={profile.avatar_url} name={profile.username} size={104} />
         <div className="profile-info">
           <h1>@{profile.username}</h1>

@@ -1,37 +1,47 @@
-/* Design tokens + base styles for the "Cinema night" look: warm near-black, gold accent, Fraunces + Inter. */
-@import '@fontsource-variable/fraunces';
-@import '@fontsource-variable/inter';
+/* Design tokens + base styles for the "Retro-futuristic theatre" look:
+   deep indigo night sky, neon teal + sunset coral, marquee amber, faint CRT scanlines.
+   Fonts: Righteous (display), Space Grotesk (body), Space Mono (labels). */
+@import '@fontsource/righteous';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
 
 :root {
   color-scheme: dark;
 
-  --bg: #0b0a0d;
-  --surface: #141217;
-  --surface-2: #1c1920;
-  --surface-3: #25212a;
-  --border: #2c2731;
-  --border-strong: #3d3644;
+  --bg: #0b0920;
+  --surface: #14112f;
+  --surface-2: #1c1840;
+  --surface-3: #262052;
+  --border: #2e2860;
+  --border-strong: #433a80;
 
-  --text: #f4efe6;
-  --text-muted: #a69ca8;
-  --text-faint: #6f6773;
+  --text: #f6f0ff;
+  --text-muted: #aaa3cf;
+  --text-faint: #716a9e;
 
-  --gold: #e8b04a;
-  --gold-hover: #f3c46a;
-  --gold-ink: #1b1306;
-  --gold-soft: rgba(232, 176, 74, 0.12);
-  --danger: #ff7a6b;
-  --danger-soft: rgba(255, 122, 107, 0.1);
-  --success: #7fd19b;
+  --coral: #ff6b3d;
+  --coral-hover: #ff8a5c;
+  --amber: #ffc857;
+  --teal: #3fe0d0;
+  --teal-soft: rgba(63, 224, 208, 0.12);
+  --on-accent: #1a0b05;
+  --danger: #ff5c7a;
+  --danger-soft: rgba(255, 92, 122, 0.12);
 
-  --font-display: 'Fraunces Variable', Georgia, serif;
-  --font-body: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --sunset: linear-gradient(180deg, var(--amber), var(--coral));
+  --glow-teal: 0 0 18px rgba(63, 224, 208, 0.45);
+  --glow-coral: 0 0 24px rgba(255, 107, 61, 0.45);
 
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 20px;
-  --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-  --ring: 0 0 0 3px rgba(232, 176, 74, 0.35);
+  --font-display: 'Righteous', 'Space Grotesk Variable', sans-serif;
+  --font-body: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 28px;
+  --shadow: 0 20px 60px rgba(3, 2, 15, 0.6);
+  --ring: 0 0 0 3px rgba(63, 224, 208, 0.4);
 
   font-family: var(--font-body);
   font-size: 15px;
@@ -46,27 +56,45 @@
 body {
   margin: 0;
   min-height: 100vh;
-  /* Soft "projector light" glow from the top of the screen */
+  /* Night sky: a few stars + a coral/teal glow like a screen lighting up a dark theatre */
   background:
-    radial-gradient(1200px 600px at 50% -200px, rgba(232, 176, 74, 0.09), transparent 70%),
+    radial-gradient(1px 1px at 12% 18%, #fff8, transparent),
+    radial-gradient(1px 1px at 32% 8%, #fff6, transparent),
+    radial-gradient(1.5px 1.5px at 58% 22%, #fff7, transparent),
+    radial-gradient(1px 1px at 78% 12%, #fff5, transparent),
+    radial-gradient(1px 1px at 90% 32%, #fff6, transparent),
+    radial-gradient(1px 1px at 6% 48%, #fff4, transparent),
+    radial-gradient(1000px 520px at 50% -180px, rgba(255, 107, 61, 0.16), transparent 70%),
+    radial-gradient(800px 600px at 100% 100%, rgba(63, 224, 208, 0.07), transparent 70%),
     var(--bg);
   background-attachment: fixed;
 }
 
+/* Faint CRT scanlines over everything */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
   margin: 0;
 }
-h1 { font-size: 2.2rem; }
-h2 { font-size: 1.4rem; }
-h3 { font-size: 1.1rem; }
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.15rem; }
 p { margin: 0; }
-a { color: var(--gold); text-decoration: none; }
-a:hover { color: var(--gold-hover); }
+a { color: var(--teal); text-decoration: none; }
+a:hover { color: #7ff0e4; }
 img { display: block; }
 
 :focus-visible { outline: none; box-shadow: var(--ring); }
-::selection { background: var(--gold); color: var(--gold-ink); }
+::selection { background: var(--teal); color: var(--bg); }

@@ -1,4 +1,4 @@
-// Login page: hero pitch over a wall of popular Netflix posters, with Google sign-in and an email magic link backup.
+// Login page: hero pitch over a wall of popular Netflix posters and a neon grid floor, with Google sign-in and an email magic link backup.
 import { useEffect, useState } from 'react';
 import { supabase, api } from '../lib/supabase.js';
 import Logo from '../components/Logo.jsx';
@@ -51,6 +51,7 @@ export default function Login() {
   return (
     <div className="auth">
       <PosterWall />
+      <div className="grid-floor" aria-hidden="true" />
       <header className="auth-top container"><Logo /></header>
 
       <main className="auth-body container">
@@ -67,7 +68,9 @@ export default function Login() {
         </section>
 
         <section className="panel">
+          <div className="bulbs" aria-hidden="true" />
           <div className="panel-head">
+            <span className="step">Now showing</span>
             <h2>Find your pod</h2>
             <p className="muted">Sign in to start matching.</p>
           </div>
