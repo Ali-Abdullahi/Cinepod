@@ -1,8 +1,8 @@
 /* Design tokens + base styles for the "Retro-futuristic theatre" look:
    deep indigo night sky, neon teal, a flowing RGB spectrum accent, faint CRT scanlines.
    All UI text is uppercase (user-typed text like inputs, usernames, emails and bios keeps its case).
-   Fonts: Michroma (display, Eurostile-style), Space Grotesk (body), Space Mono (labels). */
-@import '@fontsource/michroma';
+   Fonts: Bungee (display, bold theatre-marquee style), Space Grotesk (body), Space Mono (labels). */
+@import '@fontsource/bungee';
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource/space-mono/400.css';
 @import '@fontsource/space-mono/700.css';
@@ -35,7 +35,7 @@
   --glow-teal: 0 0 18px rgba(63, 224, 208, 0.45);
   --glow-coral: 0 0 24px rgba(255, 107, 61, 0.45);
 
-  --font-display: 'Michroma', 'Space Grotesk Variable', sans-serif;
+  --font-display: 'Bungee', 'Space Grotesk Variable', sans-serif;
   --font-body: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
 
@@ -88,13 +88,13 @@ body::after {
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
   margin: 0;
 }
-h1 { font-size: 2rem; }
-h2 { font-size: 1.2rem; }
-h3 { font-size: 1rem; }
+h1 { font-size: 2.3rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.1rem; }
 p { margin: 0; }
 a { color: var(--teal); text-decoration: none; }
 a:hover { color: #7ff0e4; }
