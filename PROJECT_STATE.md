@@ -18,7 +18,7 @@ MVP "done" = strangers in the US can queue for a lineup film or a shared favorit
 - **Budget:** $0 until the MVP (free tiers only)
 
 ## Parts
-1. **Foundation:** `web/`, `server/`, `extension/` folders; Supabase tables; Google login; profiles + favorites
+1. ✅ **Foundation (done):** `web/`, `server/`, `extension/` folders; Supabase tables; Google login; profiles + favorites
 2. **Netflix sync:** the extension controls Netflix; 2 people join by room code and stay in sync; ad pause; buffer catch-up
 3. **Pods:** sidebar with LiveKit voice/video + text chat; ready check; pause vote; vote-kick
 4. **Lobby + matching:** lineup queues, countdown, multi-queue, late join, leaving rules
@@ -56,13 +56,21 @@ MVP "done" = strangers in the US can queue for a lineup film or a shared favorit
 - AI report helper reads the report note, the pod's text chat and the user's history. It gives a severity (low/med/high/critical), a summary and a suggested action. The admin decides. Auto-suspend only if 3+ critical reports from different users arrive within 24h.
 - `/admin` (admin role only): Reports, Users, Lineup, Stats. No live pod spying.
 
+**Database + keys**
+- Supabase Data API on, auto-grant off, auto-RLS on, so every new table needs explicit GRANTs + RLS policies.
+- 18+ is enforced in the database (`check (is_adult)`), not just in the browser.
+- Only the server writes `titles` (after TMDB verifies US Netflix). Browsers read titles and manage their own favorites.
+- Schema changes go in `supabase/migrations/NNN_name.sql` and are run by hand in the SQL editor; `schema.sql` stays the full fresh-install version.
+- Keys: publishable key → `web/.env`; secret key + TMDB token → `server/.env` only. Both are gitignored.
+
 **Ops**
 - Log basic metrics from day one: queue wait times, pods formed, drop-offs.
 
 ## Status
 - Planning done (grill-aaa, 23 questions).
-- Part 1 (Foundation): code scaffolded (schema, server, web login/onboarding/favorites). Waiting on keys to test end to end.
+- ✅ Part 1 (Foundation) done and tester-verified (2026-11-28). Email + Google login, onboarding, favorites search/add/remove all work.
+- Known gaps to revisit later: no automated tests; server hardening (env checks at startup, TMDB fetch timeout, rate limiting, helmet); auth profile-load errors aren't shown to the user.
 
 ## Next Steps
-- Start Part 1: scaffold `web/`, `server/`, `extension/`; design the Supabase tables; Google login; profiles + favorites.
-- User to provide: a GitHub repo, a Supabase project, Google OAuth setup, and a TMDB API key (needed for Part 1).
+- User: run `supabase/migrations/002_hardening.sql` in the Supabase SQL editor.
+- Start Part 2 (Netflix sync): Chrome extension (Manifest V3) in `extension/` that controls the Netflix player; 2 people join by room code and stay in sync through the server; ad pause; buffer catch-up.
