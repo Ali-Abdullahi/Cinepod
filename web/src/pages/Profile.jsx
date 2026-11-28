@@ -1,5 +1,5 @@
 // Profile page: shows your profile + favorites; search TMDB and add/remove favorites (US Netflix only).
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { supabase, api } from '../lib/supabase.js';
 import { useAuth } from '../lib/useAuth.jsx';
 
@@ -12,26 +12,29 @@ export default function Profile() {
   const [results, setResults] = useState([]);
   const [msg, setMsg] = useState('');
 
-  const loadFavorites = async () => {
-    const { data } = await supabase
+  const loadFavorites = useCallback(async () => {
+    const { data, error } = await supabase
       .from('favorites')
       .select('title_id, titles(id, name, year, poster_path)')
       .eq('user_id', profile.id)
       .order('created_at', { ascending: false });
+    if (error) return setMsg('Could not load favorites.');
     setFavorites(data || []);
-  };
+  }, [profile.id]);
 
-  useEffect(() => { loadFavorites(); }, [profile.id]);
+  useEffect(() => { loadFavorites(); }, [loadFavorites]);
 
-  // Debounced search so we don't call TMDB on every keystroke.
+  // Debounced search; `stale` drops responses from older keystrokes that arrive late.
   useEffect(() => {
-    if (query.trim().length < 2) return setResults([]);
+    let stale = false;
+    const q = query.trim();
     const t = setTimeout(() => {
-      api(`/titles/search?q=${encodeURIComponent(query)}`)
-        .then((r) => setResults(r.results))
-        .catch((e) => setMsg(e.message));
+      if (q.length < 2) return setResults([]);
+      api(`/titles/search?q=${encodeURIComponent(q)}`)
+        .then((r) => { if (!stale) { setResults(r.results); setMsg(''); } })
+        .catch((e) => { if (!stale) setMsg(e.message); });
     }, 350);
-    return () => clearTimeout(t);
+    return () => { stale = true; clearTimeout(t); };
   }, [query]);
 
   const add = async (tmdbId) => {
@@ -46,7 +49,8 @@ export default function Profile() {
   };
 
   const remove = async (titleId) => {
-    await supabase.from('favorites').delete().eq('user_id', profile.id).eq('title_id', titleId);
+    const { error } = await supabase.from('favorites').delete().eq('user_id', profile.id).eq('title_id', titleId);
+    if (error) return setMsg('Could not remove favorite.');
     loadFavorites();
   };
 
