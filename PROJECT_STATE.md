@@ -64,10 +64,11 @@ MVP "done" = strangers in the US can queue for a lineup film or a shared favorit
 - Keys: publishable key → `web/.env`; secret key + TMDB token → `server/.env` only. Both are gitignored.
 
 **Design ("Retro-futuristic theatre")**
-- Deep indigo night-sky background with faint stars and CRT scanlines; neon teal (`#3fe0d0`) + sunset coral/amber gradient accents; marquee-bulb strips; a neon perspective grid "floor" on the login/onboarding pages.
-- Fonts (self-hosted via Fontsource, no Google Fonts calls): Righteous for headings, Space Grotesk for body, Space Mono for small uppercase labels.
+- Deep indigo night-sky background with faint stars and CRT scanlines; neon teal (`#3fe0d0`) accent; a slow-flowing RGB spectrum (`--rgb`) used for the light bar on panels/profile header (`.rgb-line`), the main button's outline and the hero headline; a neon perspective grid "floor" on the login/onboarding pages.
+- All UI text is uppercase. Text the user typed (inputs, usernames, emails, bios) keeps its real case via `.keep-case`.
+- Fonts (self-hosted via Fontsource, no Google Fonts calls): Michroma (Eurostile-style, wide) for headings, Space Grotesk for body, Space Mono for small uppercase labels.
 - Logo: a person's silhouette seen from behind, sitting in a bubble pod on a stand, watching a glowing screen (`web/src/components/Logo.jsx`, same art in `web/public/favicon.svg`).
-- All colors/fonts/radii are CSS variables in `web/src/index.css`; shared component classes live in `web/src/App.css` (`.btn`, `.input`, `.panel`, `.bulbs`, `.poster`, …). New pages (and the extension sidebar later) reuse these instead of adding one-off styles.
+- All colors/fonts/radii are CSS variables in `web/src/index.css`; shared component classes live in `web/src/App.css` (`.btn`, `.input`, `.panel`, `.rgb-line`, `.poster`, …). New pages (and the extension sidebar later) reuse these instead of adding one-off styles.
 - Shared components: `Logo`, `Avatar`, `Nav` in `web/src/components/`. The nav shows Lineup/Pods as "soon" until those parts exist.
 - The login poster wall uses the public `GET /titles/popular` endpoint (popular US Netflix movies, cached 6h on the server). Part 6 can reuse it for lineup auto-fill.
 
