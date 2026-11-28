@@ -6,7 +6,7 @@ create table public.profiles (
   username      text unique not null check (username ~ '^[a-zA-Z0-9_]{3,20}$'),
   avatar_url    text,
   bio           text check (char_length(bio) <= 280),
-  is_adult      boolean not null default false,  -- 18+ checkbox
+  is_adult      boolean not null default false check (is_adult),  -- 18+ required
   is_admin      boolean not null default false,
   pods_watched  integer not null default 0,
   created_at    timestamptz not null default now()
@@ -65,7 +65,7 @@ create policy "favorites delete" on public.favorites for delete to authenticated
 
 -- Stop users from making themselves admin or faking stats from the browser.
 create function public.protect_profile_fields() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = '' as $$
 begin
   if auth.role() = 'authenticated' then
     if tg_op = 'INSERT' then
