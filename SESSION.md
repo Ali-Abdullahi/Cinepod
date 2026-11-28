@@ -1,36 +1,31 @@
 # Session — 2026-11-28
 
 ## Working on
-Part 1 (Foundation), last step: the user is setting up **Google sign-in** (Google Cloud OAuth client → Supabase Google provider). Everything else in Part 1 works.
+Part 1 (Foundation) is finished and tester-verified. Next up: Part 2 (Netflix sync extension).
 
 ## Done this session
-- Grill finished (23 Qs). All decisions are in PROJECT_STATE.md.
-- grill-aaa skill now saves to SESSION.md after every answer.
-- GitHub connected (Ali-Abdullahi/Cinepod, main). Commit + push after every change.
-- Supabase project created; keys are in `server/.env` + `web/.env` (gitignored); schema run, tables verified with a real query.
-- TMDB read token works (search + Netflix US check verified).
-- **Tested end to end:** email sign-in → onboarding (profile "AAAwatches") → search + add favorites all work.
+- Google sign-in set up and tested by the user (Google Cloud app "CinePod" in Testing mode, the user's Gmail is a test user).
+- Tester agent: PASS. Fixed after the test: 18+ enforced in the DB, trigger search_path locked, profile search out-of-order bug, error messages on load/remove.
+- PROJECT_STATE.md: Part 1 marked done; new DB/key decisions added.
+- tokenreturn skill now ends with a bold "Now type /clear" reminder.
 
 ## Decisions + why
-- Supabase Data API: on; auto-grant to new tables: **off** (Supabase's advice); auto-RLS: on. So schema.sql has explicit GRANTs per table.
-- Supabase new key names: publishable (goes in web/.env) and secret (goes in server/.env as SUPABASE_SERVICE_ROLE_KEY).
-- Supabase Auth URL config: Site URL = http://localhost:5173, redirect URL http://localhost:5173/**.
-- Don't connect Supabase to GitHub for now (run SQL by hand).
+- Use personal Gmail as the Google support email for now; switch to a custom-domain email once the app name is final (before "Publish app").
+- Friends who test must be added as Google test users (max 100) while the app is in Testing mode.
 
 ## Open questions / blockers
-- Google OAuth not done yet (user was given step-by-step instructions: Google Cloud project "CinePod" → Google Auth Platform, External, add self as test user → Web client, origin http://localhost:5173, redirect = Supabase Callback URL → paste Client ID/secret into Supabase Google provider).
-- Lesson: check tables with a real `select`, not a `head` count; that version missed missing tables.
+- **The user must run `supabase/migrations/002_hardening.sql`** in the Supabase SQL editor (not done yet).
+- The final app name is undecided ("CinePod" is a placeholder).
 
 ## Files touched
-- `supabase/schema.sql`: tables, RLS, grants, admin-protect trigger, `notify pgrst` reload at the end.
-- `server/src/{index,auth,tmdb}.js`: Express API (/health, /titles/search, POST /favorites).
-- `web/src/`: App.jsx (routing gate), lib/supabase.js (client + api helper), lib/useAuth.jsx, pages/{Login,Onboarding,Profile}.jsx, CSS.
-- `.gitignore`, `.env.example` files, PROJECT_STATE.md.
+- `supabase/schema.sql`: is_adult check + search_path on the trigger.
+- `supabase/migrations/002_hardening.sql`: new; the same changes for the live DB.
+- `web/src/pages/Profile.jsx`: stale-search guard, error handling, useCallback.
+- `PROJECT_STATE.md`: Part 1 done, status, next steps.
 
 ## Next step
-1. Ask if Google sign-in is set up; test it (sign out → Continue with Google). Help debug if needed.
-2. Then run the **finish-part** skill for Part 1.
-3. Then start Part 2 (Netflix sync extension, in `extension/`).
+1. Confirm the user ran 002_hardening.sql.
+2. Start Part 2: build the Chrome extension (Manifest V3) in `extension/` that controls the Netflix player; 2 people join by room code and stay in sync via the server; ad pause; buffer catch-up. Ask any design questions as you go.
 
 To run the app: `cd server && npm run dev` and `cd web && npm run dev` in two terminals → http://localhost:5173.
 
