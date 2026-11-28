@@ -1,16 +1,26 @@
 // CinePod server ("the brain"): Express app entry.
-// Part 1: health check, TMDB title search, add-favorite (verifies the title is on US Netflix).
-// Main pieces: requireUser (auth middleware), /titles/search, /favorites.
+// Part 1: health check, TMDB title search, popular titles, add-favorite (verifies the title is on US Netflix).
+// Main pieces: requireUser (auth middleware), /titles/search, /titles/popular (public), /favorites.
 import express from 'express';
 import cors from 'cors';
 import { supabaseAdmin, requireUser } from './auth.js';
-import { searchMovies, getMovieForUS } from './tmdb.js';
+import { searchMovies, getMovieForUS, popularNetflixUS } from './tmdb.js';
 
 const app = express();
 app.use(cors({ origin: process.env.WEB_ORIGIN || 'http://localhost:5173' }));
 app.use(express.json());
 
 app.get('/health', (_req, res) => res.json({ ok: true }));
+
+// Public: only poster data, no user info. Powers the login page poster wall.
+app.get('/titles/popular', async (_req, res) => {
+  try {
+    res.json({ results: await popularNetflixUS() });
+  } catch (err) {
+    console.error('popular failed', err);
+    res.status(502).json({ error: 'Unavailable right now.' });
+  }
+});
 
 app.get('/titles/search', requireUser, async (req, res) => {
   const q = String(req.query.q || '').trim();

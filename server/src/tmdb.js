@@ -1,4 +1,5 @@
-// TMDB helpers: searchMovies (search box), getMovieForUS (details + is it on US Netflix).
+// TMDB helpers: searchMovies (search box), getMovieForUS (details + is it on US Netflix),
+// popularNetflixUS (popular US Netflix movies, cached; used for the login poster wall).
 // The TMDB key stays on the server so users never see it.
 const BASE = 'https://api.themoviedb.org/3';
 const NETFLIX_PROVIDER_ID = 8; // TMDB/JustWatch id for Netflix
@@ -35,4 +36,23 @@ export async function getMovieForUS(tmdbId) {
     runtime_min: m.runtime || null,
     on_netflix_us: onNetflix,
   };
+}
+
+// Popular movies on US Netflix. Cached in memory for 6h so public page loads don't hit TMDB each time.
+let popularCache = { at: 0, items: [] };
+export async function popularNetflixUS() {
+  if (Date.now() - popularCache.at < 6 * 3600_000 && popularCache.items.length) return popularCache.items;
+  const data = await tmdb('/discover/movie', {
+    watch_region: 'US',
+    with_watch_providers: String(NETFLIX_PROVIDER_ID),
+    with_watch_monetization_types: 'flatrate',
+    sort_by: 'popularity.desc',
+    include_adult: 'false',
+  });
+  const items = (data?.results || [])
+    .filter((m) => m.poster_path)
+    .slice(0, 18)
+    .map((m) => ({ tmdbId: m.id, name: m.title, posterPath: m.poster_path }));
+  popularCache = { at: Date.now(), items };
+  return items;
 }
