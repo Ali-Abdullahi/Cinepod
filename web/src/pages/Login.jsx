@@ -52,7 +52,7 @@ export default function Login() {
     <div className="auth">
       <PosterWall />
       <div className="grid-floor" aria-hidden="true" />
-      <header className="auth-top container"><Logo /></header>
+      <header className="auth-top container"><Logo height={80} /></header>
 
       <main className="auth-body container">
         <section className="hero">

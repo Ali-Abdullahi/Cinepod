@@ -39,7 +39,7 @@ export default function Onboarding() {
     <div className="center-screen stage">
       <div className="grid-floor" aria-hidden="true" />
       <div className="onboard">
-        <Logo />
+        <Logo height={72} />
         <section className="panel">
           <div className="rgb-line panel-top" aria-hidden="true" />
           <div className="panel-head">

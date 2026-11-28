@@ -9,7 +9,7 @@ export default function Nav() {
   return (
     <nav className="nav">
       <div className="container">
-        <Link to="/profile"><Logo /></Link>
+        <Link to="/profile"><Logo height={60} /></Link>
         <div className="nav-links">
           <span className="nav-link disabled">Lineup <span className="soon">soon</span></span>
           <span className="nav-link disabled">Pods <span className="soon">soon</span></span>

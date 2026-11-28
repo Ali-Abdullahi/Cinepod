@@ -78,14 +78,11 @@ textarea.input { resize: vertical; min-height: 88px; }
 }
 
 /* ---------- Logo ---------- */
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 0.03em; }
-.brand:hover { color: var(--text); }
-.brand svg { flex: none; filter: drop-shadow(0 0 8px rgba(63, 224, 208, 0.35)); }
-.brand b { font-weight: 400; color: var(--teal); text-shadow: var(--glow-teal); }
+.brand-img { display: block; width: auto; align-self: flex-start; }
 
 /* ---------- Nav bar ---------- */
 .nav { position: sticky; top: 0; z-index: 10; background: rgba(11, 9, 32, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); box-shadow: 0 1px 0 rgba(63, 224, 208, 0.12); }
-.nav .container { height: 68px; display: flex; align-items: center; gap: 32px; }
+.nav .container { height: 76px; display: flex; align-items: center; gap: 32px; }
 .nav-links { display: flex; gap: 4px; flex: 1; }
 .nav-link { color: var(--text-muted); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.1em; padding: 8px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
 .nav-link:hover { color: var(--text); background: var(--surface-2); }
@@ -187,7 +184,7 @@ textarea.input { resize: vertical; min-height: 88px; }
 
 /* ---------- Loading ---------- */
 .loader { display: flex; flex-direction: column; align-items: center; gap: 16px; color: var(--text-faint); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; }
-.loader svg { animation: pulse 1.4s ease-in-out infinite; }
+.loader img { animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.5; transform: scale(0.94); } }
 .spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
