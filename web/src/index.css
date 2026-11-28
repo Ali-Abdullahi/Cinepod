@@ -1,2 +1,72 @@
-:root { font-family: system-ui, sans-serif; color-scheme: dark; background: #0f0f14; color: #eee; }
-body { margin: 0; display: flex; justify-content: center; padding: 40px 16px; }
+/* Design tokens + base styles for the "Cinema night" look: warm near-black, gold accent, Fraunces + Inter. */
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/inter';
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0a0d;
+  --surface: #141217;
+  --surface-2: #1c1920;
+  --surface-3: #25212a;
+  --border: #2c2731;
+  --border-strong: #3d3644;
+
+  --text: #f4efe6;
+  --text-muted: #a69ca8;
+  --text-faint: #6f6773;
+
+  --gold: #e8b04a;
+  --gold-hover: #f3c46a;
+  --gold-ink: #1b1306;
+  --gold-soft: rgba(232, 176, 74, 0.12);
+  --danger: #ff7a6b;
+  --danger-soft: rgba(255, 122, 107, 0.1);
+  --success: #7fd19b;
+
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --ring: 0 0 0 3px rgba(232, 176, 74, 0.35);
+
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* Soft "projector light" glow from the top of the screen */
+  background:
+    radial-gradient(1200px 600px at 50% -200px, rgba(232, 176, 74, 0.09), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin: 0;
+}
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0; }
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-hover); }
+img { display: block; }
+
+:focus-visible { outline: none; box-shadow: var(--ring); }
+::selection { background: var(--gold); color: var(--gold-ink); }
