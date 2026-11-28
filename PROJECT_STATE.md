@@ -63,9 +63,11 @@ MVP "done" = strangers in the US can queue for a lineup film or a shared favorit
 - Schema changes go in `supabase/migrations/NNN_name.sql` and are run by hand in the SQL editor; `schema.sql` stays the full fresh-install version.
 - Keys: publishable key → `web/.env`; secret key + TMDB token → `server/.env` only. Both are gitignored.
 
-**Design ("Cinema night")**
-- Warm near-black background, gold accent (`#e8b04a`), Fraunces for headings, Inter for body text (self-hosted via Fontsource, so no Google Fonts calls).
-- All colors/fonts/radii are CSS variables in `web/src/index.css`; shared component classes live in `web/src/App.css` (`.btn`, `.input`, `.panel`, `.poster`, …). New pages reuse these instead of adding one-off styles.
+**Design ("Retro-futuristic theatre")**
+- Deep indigo night-sky background with faint stars and CRT scanlines; neon teal (`#3fe0d0`) + sunset coral/amber gradient accents; marquee-bulb strips; a neon perspective grid "floor" on the login/onboarding pages.
+- Fonts (self-hosted via Fontsource, no Google Fonts calls): Righteous for headings, Space Grotesk for body, Space Mono for small uppercase labels.
+- Logo: a person's silhouette seen from behind, sitting in a bubble pod on a stand, watching a glowing screen (`web/src/components/Logo.jsx`, same art in `web/public/favicon.svg`).
+- All colors/fonts/radii are CSS variables in `web/src/index.css`; shared component classes live in `web/src/App.css` (`.btn`, `.input`, `.panel`, `.bulbs`, `.poster`, …). New pages (and the extension sidebar later) reuse these instead of adding one-off styles.
 - Shared components: `Logo`, `Avatar`, `Nav` in `web/src/components/`. The nav shows Lineup/Pods as "soon" until those parts exist.
 - The login poster wall uses the public `GET /titles/popular` endpoint (popular US Netflix movies, cached 6h on the server). Part 6 can reuse it for lineup auto-fill.
 
@@ -75,7 +77,7 @@ MVP "done" = strangers in the US can queue for a lineup film or a shared favorit
 ## Status
 - Planning done (grill-aaa, 23 questions).
 - ✅ Part 1 (Foundation) done and tester-verified (2026-11-28). Email + Google login, onboarding, favorites search/add/remove all work.
-- ✅ Frontend redesign (Cinema night) done for Login, Onboarding, Profile + nav bar (2026-11-28).
+- ✅ Frontend redesign (retro-futuristic theatre) done for Login, Onboarding, Profile + nav bar (2026-11-28).
 - Known gaps to revisit later: no automated tests; server hardening (env checks at startup, TMDB fetch timeout, rate limiting, helmet); auth profile-load errors aren't shown to the user.
 
 ## Next Steps
