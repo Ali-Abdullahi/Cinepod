@@ -1,7 +1,8 @@
 /* Design tokens + base styles for the "Retro-futuristic theatre" look:
-   deep indigo night sky, neon teal + sunset coral, marquee amber, faint CRT scanlines.
-   Fonts: Righteous (display), Space Grotesk (body), Space Mono (labels). */
-@import '@fontsource/righteous';
+   deep indigo night sky, neon teal, a flowing RGB spectrum accent, faint CRT scanlines.
+   All UI text is uppercase (user-typed text like inputs, usernames, emails and bios keeps its case).
+   Fonts: Michroma (display, Eurostile-style), Space Grotesk (body), Space Mono (labels). */
+@import '@fontsource/michroma';
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource/space-mono/400.css';
 @import '@fontsource/space-mono/700.css';
@@ -29,11 +30,12 @@
   --danger: #ff5c7a;
   --danger-soft: rgba(255, 92, 122, 0.12);
 
-  --sunset: linear-gradient(180deg, var(--amber), var(--coral));
+  /* Looping spectrum (first color = last so it can scroll seamlessly) */
+  --rgb: linear-gradient(90deg, #ff3d6e, #ffb03d, #3fe0d0, #5b7cff, #c44dff, #ff3d6e);
   --glow-teal: 0 0 18px rgba(63, 224, 208, 0.45);
   --glow-coral: 0 0 24px rgba(255, 107, 61, 0.45);
 
-  --font-display: 'Righteous', 'Space Grotesk Variable', sans-serif;
+  --font-display: 'Michroma', 'Space Grotesk Variable', sans-serif;
   --font-body: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
 
@@ -45,6 +47,8 @@
 
   font-family: var(--font-body);
   font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   line-height: 1.5;
   background: var(--bg);
   color: var(--text);
@@ -84,13 +88,13 @@ body::after {
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: 0.01em;
-  line-height: 1.1;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
   margin: 0;
 }
-h1 { font-size: 2.4rem; }
-h2 { font-size: 1.5rem; }
-h3 { font-size: 1.15rem; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1rem; }
 p { margin: 0; }
 a { color: var(--teal); text-decoration: none; }
 a:hover { color: #7ff0e4; }
@@ -98,3 +102,7 @@ img { display: block; }
 
 :focus-visible { outline: none; box-shadow: var(--ring); }
 ::selection { background: var(--teal); color: var(--bg); }
+
+/* Text the user typed keeps its real case */
+input, textarea, .keep-case { text-transform: none; letter-spacing: normal; }
+@keyframes rgb-flow { to { background-position: 200% 50%; } }

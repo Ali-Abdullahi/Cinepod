@@ -17,7 +17,7 @@ export default function Nav() {
         </div>
         <div className="nav-user">
           <Avatar src={profile.avatar_url} name={profile.username} size={32} />
-          <span className="nav-user-name">@{profile.username}</span>
+          <span className="nav-user-name keep-case">@{profile.username}</span>
           <button className="btn btn-ghost btn-sm" onClick={signOut}>Sign out</button>
         </div>
       </div>

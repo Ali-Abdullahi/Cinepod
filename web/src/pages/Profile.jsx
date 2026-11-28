@@ -76,11 +76,11 @@ export default function Profile() {
   return (
     <main className="container page">
       <section className="profile-hero">
-        <div className="bulbs" aria-hidden="true" />
+        <div className="rgb-line" aria-hidden="true" />
         <Avatar src={profile.avatar_url} name={profile.username} size={104} />
         <div className="profile-info">
-          <h1>@{profile.username}</h1>
-          {profile.bio && <p className="profile-bio">{profile.bio}</p>}
+          <h1 className="keep-case">@{profile.username}</h1>
+          {profile.bio && <p className="profile-bio keep-case">{profile.bio}</p>}
           <div className="stats">
             <span className="stat"><b>{profile.pods_watched}</b> pods watched</span>
             <span className="stat"><b>{favorites.length}</b> favorites</span>

@@ -68,7 +68,7 @@ export default function Login() {
         </section>
 
         <section className="panel">
-          <div className="bulbs" aria-hidden="true" />
+          <div className="rgb-line panel-top" aria-hidden="true" />
           <div className="panel-head">
             <span className="step">Now showing</span>
             <h2>Find your pod</h2>

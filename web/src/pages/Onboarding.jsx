@@ -41,7 +41,7 @@ export default function Onboarding() {
       <div className="onboard">
         <Logo />
         <section className="panel">
-          <div className="bulbs" aria-hidden="true" />
+          <div className="rgb-line panel-top" aria-hidden="true" />
           <div className="panel-head">
             <span className="step">Almost there</span>
             <h2>Set up your profile</h2>
@@ -51,8 +51,8 @@ export default function Onboarding() {
           <div className="onboard-who">
             <Avatar src={avatarUrl} name={username || user.email || '?'} size={52} />
             <div>
-              <div style={{ fontWeight: 600 }}>{username ? `@${username}` : 'Your username'}</div>
-              <div className="faint" style={{ fontSize: '0.85rem' }}>{user.email}</div>
+              <div className="keep-case" style={{ fontWeight: 600 }}>{username ? `@${username}` : 'Your username'}</div>
+              <div className="faint keep-case" style={{ fontSize: '0.85rem' }}>{user.email}</div>
             </div>
           </div>
 
